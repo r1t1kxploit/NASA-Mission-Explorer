@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NASA Explorer Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stars-container" class="stars-container"></div>
+  <div class="planet planet-1"></div>
+  <div class="planet planet-2"></div>
+  <div class="planet planet-3"></div>
+  <div class="nasa-bg-logo"></div>
+
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" class="header-logo" alt="NASA Logo">
+    NASA Explorer Pro
+  </header>
+
+  <div class="explorer-ctrls">
+    <input type="date" id="dateInput" title="Select a date to explore the universe">
+    <button onclick="handleDateFetch()">Explore Universe</button>
+  </div>
+
+  <div id="loader" class="loader-container">
+    <div class="spinner"></div>
+    <div style="color:var(--text-muted); font-size:1rem;">Warping through spacetime...</div>
+  </div>
+
+  <div id="error-msg" style="display:none; text-align:center; color: #ff6b6b; padding: 2rem;">
+    <h2>Signal Lost</h2>
+    <p>We couldn't retrieve the stellar data. Please verify your connection or try another date.</p>
+  </div>
+
+  <main id="result" class="card" style="display:none;">
+    <h2 id="title" style="font-size: 2rem; margin-bottom: 0.5rem;"></h2>
+    
+    <div class="metadata">
+      <div>🗓️ <span id="date"></span></div>
+      <div>📸 <span id="author"></span></div>
+    </div>
+
+    <div id="media-container" class="media-container">
+    </div>
+
+    <div class="desc-container">
+      <div class="section-title">Mission Briefing</div>
+      <p id="desc" class="collapsed"></p>
+    </div>
+
+    <div class="action-bar">
+      <button onclick="toggleRead()" id="readBtn" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg> Read More
+      </button>
+      <button onclick="toggleSpeech()" id="speechBtn" class="btn-secondary">
+        🔊 Listen
+      </button>
+      <button onclick="openHD()" class="btn-secondary">
+        🌌 HD Media
+      </button>
+      <button onclick="openWiki()" class="btn-secondary">
+        📚 Wikipedia
+      </button>
+    </div>
+
+    <div class="section-title">Data Tags</div>
+    <ul id="keywords" class="keywords-list"></ul>
+  </main>
+
+  <footer>
+    Transmission received from NASA • Powered by API 
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
